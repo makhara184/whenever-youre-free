@@ -15,11 +15,16 @@
   /*  Reveal on scroll                                                */
   /* ================================================================ */
   const reveals = $$(".reveal");
+  // The hero never waits: it is visible even before any scroll observer runs.
+  $$(".hero .reveal").forEach((el) => el.classList.add("in"));
+
   if (reduce || !("IntersectionObserver" in window)) {
     reveals.forEach((el) => el.classList.add("in"));
   } else {
+    let ioFired = false;
     const io = new IntersectionObserver(
       (entries) => {
+        ioFired = true;
         for (const e of entries) {
           if (e.isIntersecting) {
             e.target.classList.add("in");
@@ -30,6 +35,10 @@
       { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
     );
     reveals.forEach((el) => io.observe(el));
+    // Safety net: if the observer never answers, show everything anyway.
+    window.setTimeout(() => {
+      if (!ioFired) reveals.forEach((el) => el.classList.add("in"));
+    }, 2000);
   }
 
   /* ================================================================ */
