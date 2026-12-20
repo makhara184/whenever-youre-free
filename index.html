@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#070c1d" />
+    <title>Whenever you're free — I left the light on</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%AF%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <noscript>
+      <style>
+        html .reveal { opacity: 1 !important; transform: none !important; }
+        #envelope { display: none; }
+        #letterPaper[hidden] { display: block !important; margin-top: 22px; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="lamp-glow" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>for you</a>
+      <span class="status"><span class="pulse" aria-hidden="true"></span>the light is on</span>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <div class="moon" aria-hidden="true"></div>
+        <p class="kicker reveal">for you · whenever you're free</p>
+        <h1 class="reveal">I left the light<br /><em>on for you.</em></h1>
+        <p class="lead reveal">
+          A few quiet days. You, busy with everyone. Me, missing you — not upset,
+          just full of things I saved to tell you.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn" href="#letter" id="openLetter">Open your letter</a>
+          <span class="soft">or just scroll. Take your time.</span>
+        </div>
+        <a class="scroll-cue" href="#letter" aria-label="Scroll to the letter"><span></span></a>
+      </section>
+
+      <!-- ============ LETTER ============ -->
+      <section class="section letter-sec" id="letter">
+        <p class="kicker reveal">the letter</p>
+        <h2 class="reveal">Things I didn't get to say.</h2>
+
+        <div class="stage reveal" id="letterStage">
+          <button
+            class="envelope"
+            id="envelope"
+            type="button"
+            aria-expanded="false"
+            aria-controls="letterPaper"
+            aria-label="Open the letter"
+          >
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-paper" aria-hidden="true"><span class="env-lines"></span></span>
+            <span class="env-front" aria-hidden="true"></span>
+            <span class="env-flap" aria-hidden="true"></span>
+            <span class="seal" aria-hidden="true">for you</span>
+            <span class="env-hint" aria-hidden="true">tap to open</span>
+          </button>
+
+          <article class="paper" id="letterPaper" hidden>
+            <div class="paper-head">
+              <span>from me, to you</span>
+              <span class="paper-mark" aria-hidden="true">✦</span>
+            </div>
+            <h3 class="salute">Hey you,</h3>
+            <p>
+              It has been a few quiet days. I know you are busy — with everyone, with
+              everything. That is okay. I am not writing this to make you feel bad. I am
+              writing because I missed you, and I am not very good at saying that out loud.
+            </p>
+            <p>
+              I miss our proper talks. The long ones, about nothing and everything. I miss
+              your voice, your <em>“are you there?”</em>, and the way a normal day turns into
+              a good day the moment your name shows up on my phone.
+            </p>
+            <p class="shayari">
+              Thodi si yaad, thoda sa intezaar —<br />
+              aur bas tumhari ek “hi” se sab theek ho jaata hai.
+            </p>
+            <p>
+              So I saved a few things on this page, for whenever you have a minute. No
+              pressure, no questions, no <em>“why didn't you reply”</em>. When you are done
+              with everyone and the day finally goes quiet, come back here. I will be here.
+            </p>
+            <p>Take your time. I am not going anywhere.</p>
+            <p class="sign"><span>Always yours,</span><em>me.</em></p>
+            <p class="ps">
+              P.S. You don't have to write a long reply. One “hi” is enough. I will take it
+              from there.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ NOTES ============ -->
+      <section class="section notes-sec" id="notes">
+        <p class="kicker reveal">saved for you</p>
+        <h2 class="reveal">Six little things<br /><em>I kept for you.</em></h2>
+        <p class="notes-meta reveal">
+          tap a note to open it <span class="sep">·</span>
+          <span id="noteCount" aria-live="polite">0 of 6 opened</span>
+        </p>
+
+        <div class="notes-grid reveal">
+          <button class="note" type="button" aria-expanded="false">
+            <span class="note-top">
+              <span class="note-label">for the busy days</span>
+              <span class="note-icon" aria-hidden="true">✦</span>
+            </span>
+            <span class="note-body">
+              <span class="note-line"
+                >Even in the middle of everyone and everything, my mind keeps finding its
+                way back to you.</span
+              >
+            </span>
+            <span class="note-cue">tap to open</span>
+          </button>
+
+          <button class="note" type="button" aria-expanded="false">
+            <span class="note-top">
+              <span class="note-label">for the little things</span>
+              <span class="note-icon" aria-hidden="true">✦</span>
+            </span>
+            <span class="note-body">
+              <span class="note-line"
+                >I saw something today and my first thought was you. That is how it goes
+                now.</span
+              >
+            </span>
+            <span class="note-cue">tap to open</span>
+          </button>
+
+          <button class="note" type="button" aria-expanded="false">
+            <span class="note-top">
+              <span class="note-label">for no pressure</span>
+              <span class="note-icon" aria-hidden="true">✦</span>
+            </span>
+            <span class="note-body">
+              <span class="note-line"
+                >You don't have to reply fast. I just like knowing you are out there, being
+                you.</span
+              >
+            </span>
+            <span class="note-cue">tap to open</span>
+          </button>
+
+          <button class="note" type="button" aria-expanded="false">
+            <span class="note-top">
+              <span class="note-label">for honesty</span>
+              <span class="note-icon" aria-hidden="true">✦</span>
+            </span>
+            <span class="note-body">
+              <span class="note-line"
+                >These quiet days felt long. Not because of anything you did — only because
+                you make ordinary days feel warmer.</span
+              >
+            </span>
+            <span class="note-cue">tap to open</span>
+          </button>
+
+          <button class="note" type="button" aria-expanded="false">
+            <span class="note-top">
+              <span class="note-label">for tomorrow</span>
+              <span class="note-icon" aria-hidden="true">✦</span>
+            </span>
+            <span class="note-body">
+              <span class="note-line"
+                >I hope today was soft with you. And if it wasn't, I hope I get to make
+                tomorrow better.</span
+              >
+            </span>
+            <span class="note-cue">tap to open</span>
+          </button>
+
+          <button class="note" type="button" aria-expanded="false">
+            <span class="note-top">
+              <span class="note-label">for the shayari</span>
+              <span class="note-icon" aria-hidden="true">✦</span>
+            </span>
+            <span class="note-body">
+              <span class="note-line"
+                >Bahut din ho gaye tumse baat kiye, par tumhari yaad kabhi purani nahi
+                hui.</span
+              >
+            </span>
+            <span class="note-cue">tap to open</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ WHEN YOU ARE FREE ============ -->
+      <section class="section free-sec" id="free">
+        <p class="kicker reveal">when you are free</p>
+        <h2 class="reveal">Leave the rest.<br /><em>Come sit with me.</em></h2>
+        <p class="lead reveal">
+          Not now, if you are busy. Really. But when you do have a minute — even a tiny one
+          — tap the lamp. I will know.
+        </p>
+
+        <div class="lamp-wrap reveal">
+          <button
+            class="lamp"
+            id="freeBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="freeMsg"
+          >
+            <span class="lamp-flame" aria-hidden="true"></span>
+            <span class="lamp-label">I'm free</span>
+          </button>
+        </div>
+        <p class="lamp-caption reveal">no pressure — tap it only when you have a minute</p>
+
+        <div class="free-msg" id="freeMsg" hidden>
+          <p class="free-title">Then I'm already here.</p>
+          <p>
+            Call me — I will pick up before the first ring ends. Or send one word, and I
+            will understand. Tell me everything, or nothing at all. I just want to hear
+            you.
+          </p>
+          <p class="soft">
+            No explanation needed. No guilt. Just you, finally, and a proper talk.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-big">Made in the quiet hours. Only for you.</p>
+      <p class="foot-small">No pressure. Ever. The light stays on.</p>
+      <a class="foot-top" href="#top">Back to the top ↑</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
